@@ -1,0 +1,48 @@
+{
+  "name": "web",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/web",
+  "projectType": "application",
+  "tags": ["scope:frontend", "type:app"],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/web",
+        "command": "next build",
+        "env": {
+          "NODE_ENV": "production"
+        }
+      },
+      "cache": true,
+      "dependsOn": ["^build"],
+      "inputs": ["default", "^production", { "externalDependencies": ["next"] }],
+      "outputs": ["{workspaceRoot}/apps/web/.next/!(cache)/**/*"]
+    },
+    "dev": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/web",
+        "command": "next dev -p 4200"
+      },
+      "continuous": true
+    },
+    "serve": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/web",
+        "command": "next dev -p 4200"
+      },
+      "continuous": true
+    },
+    "start": {
+      "executor": "nx:run-commands",
+      "options": {
+        "cwd": "apps/web",
+        "command": "next start"
+      },
+      "dependsOn": ["build"],
+      "continuous": true
+    }
+  }
+}

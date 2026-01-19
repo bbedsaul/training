@@ -1,0 +1,179 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+input CreateModuleInput {
+  description: String
+  orderIndex: Int
+  title: String!
+  trainingId: ID!
+}
+
+input CreateStickyInput {
+  description: String
+  moduleId: ID!
+  orderIndex: Int
+  title: String!
+}
+
+input CreateTaskInput {
+  content: JSON!
+  orderIndex: Int
+  stickyId: ID!
+  title: String!
+  type: TaskType!
+}
+
+input CreateTrainingInput {
+  description: String
+  settings: JSON
+  title: String!
+}
+
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSON
+
+type Mutation {
+  createModule(input: CreateModuleInput!): TrainingModule!
+  createSticky(input: CreateStickyInput!): Sticky!
+  createTask(input: CreateTaskInput!): Task!
+  createTraining(input: CreateTrainingInput!): Training!
+  deleteModule(id: ID!): Boolean!
+  deleteSticky(id: ID!): Boolean!
+  deleteTask(id: ID!): Boolean!
+  deleteTraining(id: ID!): Boolean!
+  reorderModules(moduleIds: [ID!]!, trainingId: ID!): [TrainingModule!]!
+  reorderStickies(moduleId: ID!, stickyIds: [ID!]!): [Sticky!]!
+  reorderTasks(stickyId: ID!, taskIds: [ID!]!): [Task!]!
+  updateModule(id: ID!, input: UpdateModuleInput!): TrainingModule!
+  updateProfile(input: UpdateUserInput!): User!
+  updateSticky(id: ID!, input: UpdateStickyInput!): Sticky!
+  updateTask(id: ID!, input: UpdateTaskInput!): Task!
+  updateTraining(id: ID!, input: UpdateTrainingInput!): Training!
+}
+
+type Query {
+  me: User!
+  modules(trainingId: ID!): [TrainingModule!]!
+  stickies(moduleId: ID!): [Sticky!]!
+  task(id: ID!): Task
+  tasks(stickyId: ID!): [Task!]!
+  training(id: ID!): Training
+  trainings: [Training!]!
+}
+
+type Sticky {
+  created_at: String!
+  description: String
+  id: ID!
+  module_id: String!
+  order_index: Int!
+  tasks: [Task!]
+  title: String!
+  updated_at: String!
+}
+
+type Task {
+  content: JSON!
+  created_at: String!
+  id: ID!
+  order_index: Int!
+  sticky_id: String!
+  title: String!
+  type: TaskType!
+  updated_at: String!
+}
+
+"""Task type (video, document, audio, embed, assessment)"""
+enum TaskType {
+  ASSESSMENT
+  AUDIO
+  DOCUMENT
+  EMBED
+  VIDEO
+}
+
+type Training {
+  created_at: String!
+  description: String
+  id: ID!
+  modules: [TrainingModule!]
+  owner_id: String!
+  settings: JSON
+  status: TrainingStatus!
+  title: String!
+  updated_at: String!
+}
+
+type TrainingModule {
+  created_at: String!
+  description: String
+  id: ID!
+  order_index: Int!
+  stickies: [Sticky!]
+  title: String!
+  training_id: String!
+  updated_at: String!
+}
+
+"""Training status types"""
+enum TrainingStatus {
+  APPROVED
+  ARCHIVED
+  DRAFT
+  IN_REVIEW
+  PUBLISHED
+}
+
+input UpdateModuleInput {
+  description: String
+  orderIndex: Int
+  title: String
+}
+
+input UpdateStickyInput {
+  description: String
+  orderIndex: Int
+  title: String
+}
+
+input UpdateTaskInput {
+  content: JSON
+  orderIndex: Int
+  title: String
+  type: TaskType
+}
+
+input UpdateTrainingInput {
+  description: String
+  settings: JSON
+  status: TrainingStatus
+  title: String
+}
+
+input UpdateUserInput {
+  avatarUrl: String
+  displayName: String
+  preferences: JSON
+}
+
+type User {
+  avatar_url: String
+  created_at: String!
+  display_name: String
+  email: String!
+  id: ID!
+  preferences: JSON
+  role: UserRole!
+  updated_at: String!
+}
+
+"""User role types"""
+enum UserRole {
+  ADMIN
+  AUTHOR
+  REVIEWER
+  VIEWER
+}
